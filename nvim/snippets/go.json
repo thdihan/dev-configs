@@ -1,0 +1,31 @@
+{
+  "Fast IO main": {
+    "prefix": "cpgo",
+    "body": [
+      "package main",
+      "",
+      "import (",
+      "\t\"bufio\"",
+      "\t\"fmt\"",
+      "\t\"os\"",
+      ")",
+      "",
+      "var in = bufio.NewReader(os.Stdin)",
+      "var out = bufio.NewWriter(os.Stdout)",
+      "",
+      "func solve() {",
+      "\t$0",
+      "}",
+      "",
+      "func main() {",
+      "\tdefer out.Flush()",
+      "\tvar t int",
+      "\tfmt.Fscan(in, &t)",
+      "\tfor ; t > 0; t-- {",
+      "\t\tsolve()",
+      "\t}",
+      "}"
+    ],
+    "description": "Competitive programming template with buffered IO"
+  }
+}
