@@ -15,8 +15,8 @@ A Neovim setup written entirely in Lua for web development and competitive progr
 | | |
 |---|---|
 | **[Feature tour](docs/features.md)** | 26 screenshots, each with what you're looking at and how to use it. |
-| **[Keymap reference](docs/keymaps.md)** | Every key: config keys, keys inside plugin windows (picker, explorer, oil, Trouble, diffview, debugger, competitest...), text objects, and which stock Vim keys changed. |
-| **[Plugins](docs/plugins.md)** | All 42 plugins: what each does here, where it's configured, the settings that matter, and why it was chosen. |
+| **[Keymap reference](docs/keymaps.md)** | Every key: config keys, keys inside plugin windows (picker, explorer, oil, Trouble, diffview, debugger, competitest, LeetCode...), text objects, and which stock Vim keys changed. |
+| **[Plugins](docs/plugins.md)** | All 44 plugins: what each does here, where it's configured, the settings that matter, and why it was chosen. |
 
 ## Features
 
@@ -25,7 +25,7 @@ A Neovim setup written entirely in Lua for web development and competitive progr
 - **Finding things:** fuzzy finder for files, grep, symbols, git and keymaps; a file tree; oil for editing folders like text; flash for jumping.
 - **Git:** signs and hunk staging, inline blame, side-by-side diffs and file history, lazygit.
 - **Debugging:** C/C++, Python, Go and Node, with a full UI and inline variable values.
-- **Problem solving:** compile & run with `input.txt`, test-case judging, receiving problems from Competitive Companion, C++/Go templates.
+- **Problem solving:** compile & run with `input.txt`, test-case judging, receiving problems from Competitive Companion, C++/Go templates, and **LeetCode** (browse, run and submit) via `nvim leetcode.nvim` or `<Space>Lo`.
 - **Claude Code** in a split, with diffs to accept or reject.
 - **Fast:** about 30 ms startup, with almost everything loaded lazily.
 
@@ -66,13 +66,30 @@ Run `:checkhealth` once everything finishes.
 
 For the AI integration, install the [Claude Code CLI](https://docs.claude.com/en/docs/claude-code) so `claude` is on your `PATH`.
 For competitive programming, install the **Competitive Companion** browser extension.
+For LeetCode, run `nvim leetcode.nvim` (or `<Space>Lo` inside Neovim) and sign in with your browser cookie. The steps are in [keymaps.md](docs/keymaps.md#leetcode).
+
+## Updating
+
+Because `~/.config/nvim` is a symlink into the repo, updating is a `git pull`:
+
+```bash
+git -C ~/dev-configs pull
+```
+
+Then make your plugins match the pinned versions in `lazy-lock.json`, which also installs any newly added plugins:
+
+```bash
+nvim --headless "+Lazy! restore" +qa
+```
+
+Or open `nvim` and run `:Lazy restore`. If `git pull` complains that `nvim/lazy-lock.json` has local changes (`:Lazy update` writes to it), either commit them first or discard them with `git -C ~/dev-configs checkout -- nvim/lazy-lock.json`.
 
 ## Layout
 
 ```
 init.lua                 leader key + loads lua/config/*
 lua/config/              options, keymaps, autocmds, lazy bootstrap, LSP (diagnostics + on-attach keymaps)
-lua/plugins/             one file per area (ui, snacks, editor, treesitter, completion, lsp, formatting, linting, git, dap, cp, ai)
+lua/plugins/             one file per area (ui, snacks, editor, treesitter, completion, lsp, formatting, linting, git, dap, cp, leetcode, ai)
 lua/util/                icons, run (compile & run helper)
 after/lsp/<server>.lua   per-server settings, merged over nvim-lspconfig defaults
 snippets/                personal VS Code-style snippets (loaded by blink.cmp)
@@ -109,6 +126,7 @@ Leader is **`<Space>`**. Press it and wait: which-key shows every key that can f
 | `<Space>ghp` / `ghs` | Preview / stage hunk | `<Space>db` / `dc` | Breakpoint / start debugging |
 | `<Space>sr` | Search & replace | `<Space>ac` | Toggle Claude |
 | `<C-/>` | Terminal split | `<Space>fk` | Search all keymaps |
+| `<Space>Lo` | LeetCode | `<Space>Lr` / `Ls` | LeetCode run / submit |
 
 ## Customizing
 - **Theme:** change `flavour` in `lua/plugins/colorscheme.lua` (latte / frappe / macchiato / mocha). Set `transparent_background = true` if you use a translucent terminal.

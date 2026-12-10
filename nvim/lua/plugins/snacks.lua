@@ -46,6 +46,7 @@ return {
             { icon = "\u{f503} ", key = "p", desc = "Projects", action = ":lua Snacks.picker.projects()" },
             { icon = "\u{f0c7} ", key = "s", desc = "Restore Session", section = "session" },
             { icon = "\u{f013} ", key = "c", desc = "Config", action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})" },
+            { icon = "\u{f121} ", key = "L", desc = "LeetCode", action = ":Leet" },
             { icon = "󰒲 ", key = "l", desc = "Lazy", action = ":Lazy" },
             { icon = "\u{f487} ", key = "m", desc = "Mason", action = ":Mason" },
             { icon = "\u{f426} ", key = "q", desc = "Quit", action = ":qa" },

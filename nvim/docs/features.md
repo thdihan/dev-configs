@@ -27,6 +27,7 @@ Every screenshot here is real Neovim running this config. It was captured from a
 - [Search and replace](#search-and-replace)
 - [Running code](#running-code)
 - [Competitive programming](#competitive-programming)
+- [LeetCode](#leetcode)
 - [Debugger](#debugger)
 - [Plugin manager](#plugin-manager)
 - [Claude Code](#claude-code)
@@ -186,6 +187,14 @@ Typing `:` opens a centred command palette (noice) instead of the bottom line, w
 `<Space>rt` compiles once and runs every test case. Each one gets **CORRECT**, **WRONG**, a timeout or a runtime error, plus how long it took. Select a test with `j`/`k` to see its input, your output, the expected output and stderr side by side. Here, test 2's expected answer doesn't match the program's output on the second line. `d` toggles a diff.
 
 To get problems in, run `<Space>rc` and click the **Competitive Companion** browser extension on a Codeforces, AtCoder or CSES problem. The source file is created from the template, with all sample tests attached.
+
+## LeetCode
+
+![leetcode.nvim](screenshots/leetcode.png)
+
+Solve LeetCode problems without leaving Neovim. Start it with `nvim leetcode.nvim` from a shell (a dedicated session: quitting the menu quits Neovim), or with `<Space>Lo` / `:Leet` / `L` on the dashboard from any session (it opens in its own tab, and `<Space>Lq` closes it and takes you back).
+
+The first time, choose **Sign in (By Cookie)** and paste your LeetCode cookie (see [keymaps.md](keymaps.md#leetcode) for how to get it). Then the menu lets you browse problems, open the daily problem or a random one, and see your stats. Opening a problem shows the description on the left and your solution on the right, with full LSP and completion. `<Space>Lr` runs the sample tests in a console (results on the right, editable test cases on the left), and `<Space>Ls` submits. Solutions start in C++; switch a problem's language with `<Space>Lg`.
 
 ## Debugger
 

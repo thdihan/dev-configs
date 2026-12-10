@@ -33,6 +33,7 @@ This page covers every key this config defines. It also covers the keys that wor
 - [Search and replace](#search-and-replace)
 - [Run code](#run-code)
 - [Competitive programming](#competitive-programming)
+- [LeetCode](#leetcode)
 - [Debugging](#debugging)
 - [AI: Claude Code](#ai-claude-code)
 - [Toggles](#toggles)
@@ -638,6 +639,53 @@ competitest.nvim manages test cases and checks your output against the expected 
 **In the test case editor (`<Space>ra` / `<Space>re`):** `<C-h>` / `<C-l>` switch between the input and output panes, `<C-s>` saves and closes, and `q` cancels.
 
 Test cases are stored as `<file>_input0.txt` / `<file>_output0.txt` next to the source file. The time limit is 2 seconds, and trailing whitespace differences are ignored.
+
+## LeetCode
+
+[leetcode.nvim](https://github.com/kawre/leetcode.nvim) lets you browse, solve, run and submit LeetCode problems inside Neovim. There are two ways to start it:
+
+- **`nvim leetcode.nvim`** from a shell. This is a dedicated session, and exiting the menu quits Neovim.
+- **`<Space>Lo`**, `:Leet`, or **`L`** on the dashboard, from any session. It opens in a new tab, and `<Space>Lq` (`:Leet exit`) closes it and returns you to your files.
+
+**Signing in (once).** Log in to leetcode.com in your browser and open the developer tools (`Cmd+Option+I`). In the **Network** tab, reload the page and click any request to `leetcode.com`. Under **Request Headers**, copy the whole value of `Cookie` (not `set-cookie`). In Neovim, choose **Sign in (By Cookie)** (`s`) and paste it. The cookie expires after a few weeks; renew it with `:Leet cookie update`.
+
+**Session keys.** These exist only while leetcode.nvim is open, so they never get in the way of normal editing. `<Space>Lo` works everywhere.
+
+| Key | Command | What it does |
+|---|---|---|
+| `<Space>Lo` | `:Leet` | Open LeetCode (or jump back to its menu). |
+| `<Space>Lm` | `:Leet menu` | Go to the menu. |
+| `<Space>Ll` | `:Leet list` | Pick a problem from the full list (fuzzy search by title, filter by difficulty/status). |
+| `<Space>Ld` | `:Leet daily` | Open today's daily problem. |
+| `<Space>LR` | `:Leet random` | Open a random problem. |
+| `<Space>Lr` | `:Leet run` | Run your code against the test cases in the console. |
+| `<Space>Ls` | `:Leet submit` | Submit. The result (accepted, wrong answer with the failing input, runtime, memory) shows in the console. |
+| `<Space>Lc` | `:Leet console` | Show or hide the console. |
+| `<Space>Li` | `:Leet info` | Problem info: topics, hints, similar problems. |
+| `<Space>Lt` | `:Leet tabs` | Switch between open problems (each problem is a tab). |
+| `<Space>Lg` | `:Leet lang` | Change the solution language for this problem. |
+| `<Space>LD` | `:Leet desc` | Show or hide the description panel. |
+| `<Space>Ly` | `:Leet yank` | Copy just your solution code. |
+| `<Space>Lb` | `:Leet open` | Open the problem in the browser. |
+| `<Space>Lu` | `:Leet last_submit` | Replace your code with your last submission. |
+| `<Space>Lx` | `:Leet reset` | Reset your code to the starter code. |
+| `<Space>Lq` | `:Leet exit` | Close leetcode.nvim. |
+
+**In the menu:** each item shows its key on the right. From the main menu, `p` opens **Problems** (then `p` list, `r` random, `d` daily), `s` shows your statistics, `c` manages the cookie, `q` goes back and `qa` quits. You can also move with `j`/`k` and press `<CR>`.
+
+**In the console** (opens on `<Space>Lr`):
+
+| Key | What it does |
+|---|---|
+| `H` / `L` | Focus the test cases (left) / the result (right). |
+| `1`, `2`, `3`... | In the result, show test case 1, 2, 3... |
+| `U` | Copy the failing input from the result into your test cases. |
+| `r` | Reset the test cases to the problem's samples. |
+| `q` | Close the console. |
+
+In the description panel, `q` hides it. Other useful commands: `:Leet list difficulty=easy status=notac`, `:Leet random difficulty=medium tags=dp`, `:Leet cache update` (refresh the problem list), `:Leet cookie delete` (sign out).
+
+Solutions are saved in `~/.local/share/nvim/leetcode/` (one file per problem and language). They start in **C++** with `#include <bits/stdc++.h>` and `using namespace std;` added and folded at the top. These lines aren't submitted. To use another default language, change `lang` in `lua/plugins/leetcode.lua` (`python3`, `typescript`, `golang`, `javascript`...).
 
 ## Debugging
 

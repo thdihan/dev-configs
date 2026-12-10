@@ -1,6 +1,6 @@
 # Plugins
 
-There are 42 plugins in total, all managed by lazy.nvim. Most of them **load lazily**: only when you press their key, run their command, open a matching file type or reach a certain event. That keeps startup around 30 ms. Exact versions are pinned in [`lazy-lock.json`](../lazy-lock.json).
+There are 44 plugins in total, all managed by lazy.nvim. Most of them **load lazily**: only when you press their key, run their command, open a matching file type or reach a certain event. That keeps startup around 30 ms. Exact versions are pinned in [`lazy-lock.json`](../lazy-lock.json).
 
 Each plugin below links to its repository and lists what it does here, where it's configured, and the settings that matter. Keys are in [keymaps.md](keymaps.md), screenshots in [features.md](features.md).
 
@@ -35,7 +35,7 @@ Each plugin below links to its repository and lists what it does here, where it'
 | [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) | Statusline | `lua/plugins/ui.lua` | after startup |
 | [bufferline.nvim](https://github.com/akinsho/bufferline.nvim) | Buffer tabs | `lua/plugins/ui.lua` | after startup |
 | [noice.nvim](https://github.com/folke/noice.nvim) | Command-line popup, messages, LSP doc borders | `lua/plugins/ui.lua` | after startup |
-| [nui.nvim](https://github.com/MunifTanjim/nui.nvim) | UI library (used by noice and competitest) | — | dependency |
+| [nui.nvim](https://github.com/MunifTanjim/nui.nvim) | UI library (used by noice, competitest and leetcode.nvim) | — | dependency |
 | [which-key.nvim](https://github.com/folke/which-key.nvim) | Key hint popup | `lua/plugins/ui.lua` | after startup |
 | [nvim-treesitter-context](https://github.com/nvim-treesitter/nvim-treesitter-context) | Sticky function/class header | `lua/plugins/ui.lua` | opening a file |
 | [flash.nvim](https://github.com/folke/flash.nvim) | Jump anywhere with labels | `lua/plugins/editor.lua` | after startup |
@@ -69,6 +69,8 @@ Each plugin below links to its repository and lists what it does here, where it'
 | [mason-nvim-dap.nvim](https://github.com/jay-babu/mason-nvim-dap.nvim) | Configures codelldb and debugpy | `lua/plugins/dap.lua` | with nvim-dap |
 | [nvim-dap-go](https://github.com/leoluz/nvim-dap-go) | Go debugging (delve), debug single tests | `lua/plugins/dap.lua` | with nvim-dap |
 | [competitest.nvim](https://github.com/xeluxee/competitest.nvim) | Test cases and judging for CP | `lua/plugins/cp.lua` | its keys |
+| [leetcode.nvim](https://github.com/kawre/leetcode.nvim) | Solve, run and submit LeetCode problems | `lua/plugins/leetcode.lua` | `:Leet`, `<Space>Lo`, or `nvim leetcode.nvim` |
+| [plenary.nvim](https://github.com/nvim-lua/plenary.nvim) | Lua utility library (for leetcode.nvim) | — | dependency |
 | [claudecode.nvim](https://github.com/coder/claudecode.nvim) | Claude Code integration | `lua/plugins/ai.lua` | its keys |
 
 ---
@@ -315,6 +317,14 @@ Delve integration for Go, including "debug the test under the cursor" (`<Space>d
 - Stores test cases next to the file and runs them in a popup with CORRECT/WRONG/TLE/RE status and timing.
 - Compares output ignoring trailing whitespace (`squish`), with a 2-second limit.
 - Compiles with the same flags as `<Space>rr`.
+
+### leetcode.nvim (+ plenary.nvim, nui.nvim)
+Browse, solve, run and submit LeetCode problems with the description next to your code.
+- **Two ways in:** `nvim leetcode.nvim` (loads at startup only for that argument) or `:Leet` / `<Space>Lo` from any session. The `non_standalone` plugin option is on, so `:Leet` works with files open: it uses its own tab and `:Leet exit` restores your working directory.
+- **Picker:** snacks.nvim, the same picker as everywhere else.
+- **Language:** C++ by default, with `bits/stdc++.h` injected and folded. Change it per problem with `<Space>Lg`.
+- **Keys:** the `<Space>L…` session keys are added by the plugin's `enter` hook and removed by its `leave` hook, so they only exist while it's open.
+- **Formatting:** the description uses the `html` treesitter parser, which is already installed.
 
 ### `lua/util/run.lua` (not a plugin)
 The compile-and-run helper behind `<Space>rr`, `<Space>ri` and `:Run`.

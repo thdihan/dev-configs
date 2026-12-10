@@ -146,6 +146,7 @@ return {
         { "<leader>f", group = "find" },
         { "<leader>g", group = "git" },
         { "<leader>gh", group = "hunks" },
+        { "<leader>L", group = "leetcode", icon = "\u{f121}" },
         { "<leader>r", group = "run / cp", icon = "\u{f04b}" },
         { "<leader>s", group = "search" },
         { "<leader>S", group = "session" },
