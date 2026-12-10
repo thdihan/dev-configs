@@ -2,6 +2,8 @@
 
 My development environment configs. Each tool has its own folder, which gets symlinked into place, so editing a config edits the repo.
 
+*Author:* [Tanvir Hossain Dihan](https://github.com/thdihan)
+
 ![Neovim](nvim/docs/screenshots/editor.png)
 
 | Config | Folder | Linked to | Docs |
