@@ -5,6 +5,12 @@ return {
     event = { "InsertEnter", "CmdlineEnter" },
     dependencies = { "rafamadriz/friendly-snippets" },
     opts = {
+      -- no completion popup in search/replace panes or oil's file listing
+      enabled = function()
+        return not vim.tbl_contains({ "grug-far", "oil" }, vim.bo.filetype)
+          and vim.bo.buftype ~= "prompt"
+          and vim.b.completion ~= false
+      end,
       -- <CR> accept · <C-j>/<C-k> or <Tab>/<S-Tab> navigate · <C-Space> open/docs · <C-e> close
       keymap = {
         preset = "enter",

@@ -29,8 +29,10 @@ local function esc(s)
 end
 
 --- Build the shell command for a file. Returns compile+run command string or nil.
+--- Uses names relative to the file's folder (the terminal starts there), so the command stays readable.
 function M.command(file, ft)
-  local out = vim.fn.fnamemodify(file, ":r")
+  file = vim.fn.fnamemodify(file, ":t")
+  local out = "./" .. vim.fn.fnamemodify(file, ":r")
   local by_ft = {
     cpp = function()
       return ("%s %s -o %s %s && %s"):format(M.cxx(), table.concat(M.cxxflags, " "), esc(out), esc(file), esc(out))

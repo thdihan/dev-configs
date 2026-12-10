@@ -2,9 +2,11 @@
 
 My development environment configs. Each tool has its own folder, which gets symlinked into place, so editing a config edits the repo.
 
+![Neovim](nvim/docs/screenshots/editor.png)
+
 | Config | Folder | Linked to | Docs |
 |---|---|---|---|
-| Neovim | [`nvim/`](nvim/) | `~/.config/nvim` | [nvim/README.md](nvim/README.md) |
+| Neovim | [`nvim/`](nvim/) | `~/.config/nvim` | [README](nvim/README.md) · [features](nvim/docs/features.md) · [keymaps](nvim/docs/keymaps.md) · [plugins](nvim/docs/plugins.md) |
 
 ## Install
 

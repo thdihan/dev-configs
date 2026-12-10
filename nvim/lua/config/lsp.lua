@@ -29,14 +29,15 @@ vim.api.nvim_create_autocmd("LspAttach", {
     if not client then
       return
     end
-    local function map(mode, lhs, rhs, desc)
-      vim.keymap.set(mode, lhs, rhs, { buffer = ev.buf, desc = desc })
+    local function map(mode, lhs, rhs, desc, opts)
+      vim.keymap.set(mode, lhs, rhs, vim.tbl_extend("force", { buffer = ev.buf, desc = desc }, opts or {}))
     end
 
     -- Navigation (snacks picker: preview + fuzzy filtering of results)
     map("n", "gd", function() Snacks.picker.lsp_definitions() end, "Goto definition")
     map("n", "gD", function() Snacks.picker.lsp_declarations() end, "Goto declaration")
-    map("n", "gr", function() Snacks.picker.lsp_references() end, "References")
+    -- nowait: fire immediately instead of waiting to see if you meant Neovim's built-in grn/grr/gra...
+    map("n", "gr", function() Snacks.picker.lsp_references() end, "References", { nowait = true })
     map("n", "gI", function() Snacks.picker.lsp_implementations() end, "Goto implementation")
     map("n", "gy", function() Snacks.picker.lsp_type_definitions() end, "Goto type definition")
     map("n", "K", function() vim.lsp.buf.hover() end, "Hover docs")

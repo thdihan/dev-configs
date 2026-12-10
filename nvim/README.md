@@ -2,6 +2,33 @@
 
 A Neovim setup written entirely in Lua for web development and competitive programming, using the Catppuccin Mocha theme. It needs **Neovim ≥ 0.11** and uses the native `vim.lsp.config` / `vim.lsp.enable` API.
 
+![Editing a React component](docs/screenshots/editor.png)
+
+| | | |
+|:-:|:-:|:-:|
+| ![Dashboard](docs/screenshots/dashboard.png) **Dashboard** | ![Completion](docs/screenshots/completion.png) **Completion + docs** | ![Find files](docs/screenshots/find-files.png) **Fuzzy finder** |
+| ![which-key](docs/screenshots/which-key.png) **Key hints** | ![Debugger](docs/screenshots/debugger.png) **Debugger** | ![competitest](docs/screenshots/competitest.png) **Test cases (CP)** |
+| ![Lazygit](docs/screenshots/lazygit.png) **Lazygit** | ![Diffview](docs/screenshots/diffview.png) **Diffs** | ![Run](docs/screenshots/cp-run.png) **Compile & run** |
+
+## Documentation
+
+| | |
+|---|---|
+| **[Feature tour](docs/features.md)** | 26 screenshots, each with what you're looking at and how to use it. |
+| **[Keymap reference](docs/keymaps.md)** | Every key: config keys, keys inside plugin windows (picker, explorer, oil, Trouble, diffview, debugger, competitest...), text objects, and which stock Vim keys changed. |
+| **[Plugins](docs/plugins.md)** | All 42 plugins: what each does here, where it's configured, the settings that matter, and why it was chosen. |
+
+## Features
+
+- **Language support:** clangd, vtsls, eslint, tailwind, basedpyright + ruff, gopls, lua_ls and more, all installed automatically. Completion (blink.cmp), hover, code actions, rename, inlay hints and diagnostics.
+- **Formatting on save:** prettierd, clang-format, ruff, goimports/gofumpt, stylua, shfmt.
+- **Finding things:** fuzzy finder for files, grep, symbols, git and keymaps; a file tree; oil for editing folders like text; flash for jumping.
+- **Git:** signs and hunk staging, inline blame, side-by-side diffs and file history, lazygit.
+- **Debugging:** C/C++, Python, Go and Node, with a full UI and inline variable values.
+- **Problem solving:** compile & run with `input.txt`, test-case judging, receiving problems from Competitive Companion, C++/Go templates.
+- **Claude Code** in a split, with diffs to accept or reject.
+- **Fast:** about 30 ms startup, with almost everything loaded lazily.
+
 ## Install (macOS)
 
 ```bash
@@ -12,7 +39,7 @@ brew install neovim git ripgrep fd lazygit node python go gcc tree-sitter-cli
 brew install --cask font-jetbrains-mono-nerd-font ghostty
 ```
 
-Set your terminal font to **JetBrainsMono Nerd Font**. Ghostty, WezTerm and Kitty all work well.
+Set your terminal font to **JetBrainsMono Nerd Font**. Ghostty, WezTerm and Kitty all work well. For the `<A-…>` keys (move lines with Option+j/k), make Option act as Alt: in Ghostty add `macos-option-as-alt = true` to its config; in iTerm2 set Profiles → Keys → Left Option to `Esc+`.
 
 If you used another Neovim config before, move its plugin data out of the way so it doesn't mix with this one:
 
@@ -50,6 +77,7 @@ lua/util/                icons, run (compile & run helper)
 after/lsp/<server>.lua   per-server settings, merged over nvim-lspconfig defaults
 snippets/                personal VS Code-style snippets (loaded by blink.cmp)
 templates/               competitive programming templates (competitest)
+docs/                    feature tour, keymap reference, plugin guide, screenshots
 ```
 
 **Adding a language:** add the LSP name to `servers` in `lua/plugins/lsp.lua`, add the formatter in `lua/plugins/formatting.lua`, and add the parser in `lua/plugins/treesitter.lua`. Put any server settings in `after/lsp/<name>.lua`.
@@ -64,100 +92,23 @@ templates/               competitive programming templates (competitest)
 | Go | gopls | goimports + gofumpt | golangci-lint, staticcheck | delve |
 | Lua | lua_ls (+ lazydev) | stylua | n/a | n/a |
 
-## Keymaps
+## Most-used keys
 
-Leader is **`<Space>`**. Press it and wait to see every group in which-key. `<Space>?` shows the keymaps for the current buffer.
+Leader is **`<Space>`**. Press it and wait: which-key shows every key that can follow. The **[full keymap reference](docs/keymaps.md)** documents all of them.
 
-### Essentials
-| Key | Action |
-|---|---|
-| `jk` | Exit insert mode |
-| `<C-s>` / `<Space>w` | Save |
-| `<Space>q` / `<Space>Q` | Quit window / quit all |
-| `<C-h/j/k/l>` | Move between windows |
-| `<C-arrows>` | Resize window |
-| `<Space>-` / `<Space>\|` | Split below / right |
-| `<S-h>` / `<S-l>` | Previous / next buffer |
-| `J` / `K` (visual), `<A-j>` / `<A-k>` | Move lines |
-| `<Space>p` (visual) | Paste without losing the register |
-| `<C-/>` | Floating terminal |
-| `<Esc><Esc>` (terminal) | Leave terminal mode |
-
-### Find — `<Space>f`
-| Key | Action |
-|---|---|
-| `<Space><Space>` | Smart find (frecency) |
-| `ff` / `fg` / `fw` | Files / live grep / grep word |
-| `fb` / `fr` / `fp` | Buffers / recent / projects |
-| `fs` / `fd` / `fD` | Lines in buffer / buffer diagnostics / all diagnostics |
-| `fh` / `fk` / `fc` | Help / keymaps / config files |
-| `fu` / `ft` / `fR` | Undo tree / todos / resume last picker |
-
-### Files
-| Key | Action |
-|---|---|
-| `<Space>e` | Explorer sidebar |
-| `-` | Oil: edit the parent directory as a buffer (rename = edit text, `:w` to apply) |
-| `<Space>E` | Oil in a float |
-
-### LSP and code — `g`, `<Space>c`
-| Key | Action |
-|---|---|
-| `gd` / `gD` / `gr` / `gI` / `gy` | Definition / declaration / references / implementation / type definition |
-| `K` | Hover docs |
-| `<C-k>` (insert) | Signature help |
-| `]]` / `[[` | Next / previous reference of the word under the cursor |
-| `<Space>ca` | Code action |
-| `<Space>cr` | Rename symbol |
-| `<Space>cR` | Rename file (updates imports) |
-| `<Space>cf` | Format |
-| `<Space>co` | Organize imports |
-| `<Space>cs` / `cS` | Document / workspace symbols |
-| `<Space>cd` | Line diagnostics |
-| `<Space>ch` | Switch source/header (C++) |
-
-### Completion (blink.cmp)
-`<CR>` accept · `<C-j>`/`<C-k>` or `<Tab>`/`<S-Tab>` select · `<C-Space>` open · `<C-e>` close · `<C-b>`/`<C-f>` scroll docs · `<Tab>` also jumps through snippet fields.
-
-### Diagnostics — `<Space>x`, `]` / `[`
-`]d [d` diagnostic · `]e [e` error · `]w [w` warning · `<Space>xx` workspace (Trouble) · `xb` buffer · `xt` todos · `xs` symbol outline · `xq` quickfix
-
-### Motions and text objects
-| Key | Action |
-|---|---|
-| `s` / `S` | Flash jump / flash treesitter select |
-| `af` `if` · `ac` `ic` · `aa` `ia` · `ao` `io` · `at` `it` · `ag` | Function · class · argument · block · tag · whole buffer (e.g. `daf`, `vic`, `cia`) |
-| `]f [f` · `]c [c` · `]a [a` | Next/prev function · class · argument |
-| `gsa` / `gsd` / `gsr` | Add / delete / replace surrounding (e.g. `gsaiw"`, `gsd(`, `gsr"'`) |
-| `]t [t` · `]h [h` · `]b [b` | Todo · git hunk · buffer |
-| `[x` | Jump to the context (enclosing function) |
-
-### Git — `<Space>g`
-`gg` lazygit · `gs` status · `gb` blame line · `gd` diffview · `gH` file history · `gB` open in browser · `ghs`/`ghr` stage/reset hunk · `ghp` preview hunk · `ih` hunk text object
-
-### Run and competitive programming — `<Space>r`
-| Key | Action |
-|---|---|
-| `<Space>rr` / `<F9>` | Compile & run the current file (C, C++, Py, Go, JS, TS, Lua, sh) |
-| `<Space>ri` | Run with `input.txt` from the file's folder as stdin |
-| `<Space>rc` / `rC` | Receive a problem / contest from Competitive Companion (saved to `~/cp/<judge>/<contest>/`) |
-| `<Space>rt` / `rT` | Run all test cases / show results UI |
-| `<Space>ra` / `re` / `rx` | Add / edit / delete a test case |
-
-C++ is compiled with `g++-N -std=c++20 -O2 -Wall -Wextra -Wshadow -DLOCAL`. Homebrew GCC is used so `<bits/stdc++.h>` works. Type `cp` + `<Tab>` in a `.cpp` file for the template snippet, or `cpgo` in Go.
-
-### Debug — `<Space>d`
-`db` breakpoint · `dB` conditional · `dc`/`<F5>` start/continue · `do`/`<F10>` over · `di`/`<F11>` into · `dO`/`<F12>` out · `dC` run to cursor · `du` UI · `de` eval · `dr` REPL · `dt` stop · `dg` debug Go test.
-For C/C++, pick **"Debug current file (auto-build)"**. It compiles with `-g` and feeds `input.txt` if one exists.
-
-### AI (Claude Code) — `<Space>a`
-`ac` toggle · `af` focus · `ar` resume · `aC` continue · `ab` add buffer · `as` send selection (visual) / add file (explorer) · `aa`/`ad` accept/deny diff · `am` model
-
-### Toggles — `<Space>u`
-`uf` format on save · `uh` inlay hints · `uv` diagnostic virtual lines · `ud` diagnostics · `uw` wrap · `us` spell · `uB` inline git blame · `uz` zen · `uZ` zoom window · `ug` indent guides · `un` dismiss notifications
-
-### Sessions, buffers and tools
-`<Space>Ss` restore session · `Sl` last session · `SS` select session · `<Space>bd` delete buffer · `bo` close others · `bp` pin · `<Space>sr` project search & replace · `<Space>l` Lazy · `<Space>M` Mason
+| Key | Action | Key | Action |
+|---|---|---|---|
+| `<Space><Space>` | Smart find files | `gd` / `gr` | Go to definition / references |
+| `<Space>ff` / `fg` | Find files / live grep | `K` | Hover docs |
+| `<Space>e` / `-` | File tree / oil | `<Space>ca` / `cr` | Code action / rename |
+| `<S-h>` / `<S-l>` | Previous / next buffer | `]d` / `[d` | Next / previous diagnostic |
+| `s` | Flash jump | `<Space>xx` | Diagnostics list |
+| `gsa` / `gsd` / `gsr` | Add / delete / replace surrounding | `<Space>cf` | Format |
+| `<Space>gg` | Lazygit | `<Space>rr` / `ri` | Run file / with `input.txt` |
+| `<Space>gd` | Diff view | `<Space>rt` | Run test cases |
+| `<Space>ghp` / `ghs` | Preview / stage hunk | `<Space>db` / `dc` | Breakpoint / start debugging |
+| `<Space>sr` | Search & replace | `<Space>ac` | Toggle Claude |
+| `<C-/>` | Terminal split | `<Space>fk` | Search all keymaps |
 
 ## Customizing
 - **Theme:** change `flavour` in `lua/plugins/colorscheme.lua` (latte / frappe / macchiato / mocha). Set `transparent_background = true` if you use a translucent terminal.

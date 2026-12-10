@@ -20,7 +20,7 @@ return {
     opts = function()
       return {
         options = {
-          theme = "catppuccin",
+          theme = "auto", -- follows the active catppuccin flavour (catppuccin-mocha)
           globalstatus = true,
           component_separators = { left = "\u{e0b5}", right = "\u{e0b7}" },
           section_separators = { left = "\u{e0b4}", right = "\u{e0b6}" },
@@ -55,7 +55,7 @@ return {
           lualine_y = { "progress" },
           lualine_z = { { "location", separator = { right = "\u{e0b4}" }, left_padding = 2 } },
         },
-        extensions = { "lazy", "mason", "trouble", "oil", "quickfix" },
+        extensions = { "lazy", "mason", "trouble", "oil", "quickfix", "nvim-dap-ui" },
       }
     end,
   },
