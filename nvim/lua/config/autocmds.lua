@@ -7,7 +7,7 @@ local au = vim.api.nvim_create_autocmd
 au("TextYankPost", {
   group = augroup("highlight_yank"),
   callback = function()
-    vim.hl.on_yank({ timeout = 150 })
+    (vim.hl.hl_op or vim.hl.on_yank)({ timeout = 150 }) -- on_yank was renamed hl_op in Neovim 0.13
   end,
 })
 
@@ -50,6 +50,16 @@ au("FileType", {
   callback = function()
     vim.opt_local.wrap = true
     vim.opt_local.spell = true
+  end,
+})
+
+-- Markdown: show ``` fences and the language name. With conceal on, Neovim's markdown
+-- highlighting hides those whole lines, so you can't see where a code block starts or ends.
+au("FileType", {
+  group = augroup("markdown_conceal"),
+  pattern = { "markdown" },
+  callback = function()
+    vim.opt_local.conceallevel = 0
   end,
 })
 

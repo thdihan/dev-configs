@@ -23,7 +23,16 @@ return {
       },
       appearance = { nerd_font_variant = "mono" },
       completion = {
-        list = { selection = { preselect = true, auto_insert = false } },
+        list = {
+          selection = {
+            -- In prose (markdown, text, commit messages) nothing is preselected, so <CR> is a plain
+            -- newline unless you pick an item with <Tab>/<C-j> first. In code, <CR> accepts the top item.
+            preselect = function()
+              return not vim.tbl_contains({ "markdown", "text", "gitcommit" }, vim.bo.filetype)
+            end,
+            auto_insert = false,
+          },
+        },
         accept = { auto_brackets = { enabled = true } },
         menu = {
           border = "rounded",

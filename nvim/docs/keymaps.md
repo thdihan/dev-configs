@@ -301,7 +301,7 @@ Completion is blink.cmp. The menu opens automatically as you type. Docs for the 
 
 | Key | Mode | What it does |
 |---|---|---|
-| `<CR>` | i | **Accept** the selected item. If nothing is selected or the menu is closed, it inserts a newline as usual. |
+| `<CR>` | i | **Accept** the selected item. If nothing is selected or the menu is closed, it inserts a newline as usual. In code the top item is selected automatically. In Markdown, plain text and commit messages nothing is preselected, so `<CR>` stays a newline unless you pick an item with `<Tab>`/`<C-j>` first. |
 | `<C-j>` / `<C-n>` / `<Down>` | i | Select the next item. |
 | `<C-k>` / `<C-p>` / `<Up>` | i | Select the previous item. With the menu closed, `<C-k>` shows signature help instead. |
 | `<Tab>` / `<S-Tab>` | i | With the menu open: next / previous item. Inside a snippet: jump to the next / previous field. Otherwise: a normal Tab. |
@@ -471,6 +471,7 @@ These work automatically; there are no keys to learn.
 - Typing `(` `[` `{` `"` `'` `` ` `` inserts the closing character too. Typing the closing character when it's already next to the cursor just moves past it.
 - `<BS>` between an empty pair deletes both characters. `<CR>` between `{}` opens an indented block.
 - Pairs aren't added when the next character is a letter or digit, inside strings, or when it would leave brackets unbalanced. The same pairs work in the `:` command line.
+- **Markdown code blocks:** typing ` ``` ` adds the closing ` ``` ` on the line below and leaves the cursor after the opening one, so you type the language (`python`), press `<CR>` and write code inside the block. If you type a closing ` ``` ` yourself, nothing extra is added. Fence lines and the language name are always visible in Markdown (conceal is off there), so you can see where each block starts and ends.
 - In HTML/JSX/TSX, typing the `>` of `<div>` adds `</div>`, and renaming an opening tag renames its closing tag.
 
 ## Comments

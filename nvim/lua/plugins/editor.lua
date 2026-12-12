@@ -83,6 +83,47 @@ return {
       skip_unbalanced = true,
       markdown = true,
     },
+    -- mini.pairs itself ignores the skip_* / markdown options above; this wrapper implements them.
+    config = function(_, opts)
+      local pairs = require("mini.pairs")
+      pairs.setup(opts)
+      local open = pairs.open
+      pairs.open = function(pair, neigh_pattern)
+        if vim.fn.getcmdline() ~= "" then return open(pair, neigh_pattern) end
+        local o, c = pair:sub(1, 1), pair:sub(2, 2)
+        local line = vim.api.nvim_get_current_line()
+        local cursor = vim.api.nvim_win_get_cursor(0)
+        local next = line:sub(cursor[2] + 1, cursor[2] + 1)
+        local before = line:sub(1, cursor[2])
+
+        -- Markdown code fences: typing the third ` of an opening ``` adds the closing fence below;
+        -- on a closing fence it just types ` (never ````).
+        if opts.markdown and o == "`" and vim.bo.filetype == "markdown" and before:match("^%s*``$") then
+          local fences = 0
+          for _, l in ipairs(vim.api.nvim_buf_get_lines(0, 0, cursor[1] - 1, false)) do
+            if l:match("^%s*```") then fences = fences + 1 end
+          end
+          if fences % 2 == 1 or next ~= "" then return o end
+          return "`\n```" .. vim.api.nvim_replace_termcodes("<Up>", true, true, true)
+        end
+        -- Don't pair when the next character is a word character, quote, bracket, etc.
+        if opts.skip_next and next ~= "" and next:match(opts.skip_next) then return o end
+        -- Don't pair inside strings.
+        if opts.skip_ts and #opts.skip_ts > 0 then
+          local ok, captures = pcall(vim.treesitter.get_captures_at_pos, 0, cursor[1] - 1, math.max(cursor[2] - 1, 0))
+          for _, capture in ipairs(ok and captures or {}) do
+            if vim.tbl_contains(opts.skip_ts, capture.capture) then return o end
+          end
+        end
+        -- Don't add a closer when the line already has more closers than openers.
+        if opts.skip_unbalanced and next == c and c ~= o then
+          local _, n_open = line:gsub(vim.pesc(o), "")
+          local _, n_close = line:gsub(vim.pesc(c), "")
+          if n_close > n_open then return o end
+        end
+        return open(pair, neigh_pattern)
+      end
+    end,
   },
 
   -- TODO / FIXME / HACK highlighting

@@ -179,7 +179,9 @@ Auto-closes brackets and quotes in insert and command-line mode. It's smart abou
 - before letters and digits (`skip_next`);
 - inside strings (`skip_ts`);
 - when it would leave brackets unbalanced;
-- for backticks in Markdown, where it has special handling.
+- in Markdown, typing ` ``` ` to open a code block adds the closing fence below instead of a fourth backtick, and typing a closing fence adds nothing.
+
+Plain mini.pairs doesn't have these options; a small wrapper in `config` implements them (the same approach LazyVim uses).
 
 ### todo-comments.nvim
 Highlights `TODO`, `FIXME`, `HACK`, `NOTE`, `WARN` and `PERF` in comments. `]t`/`[t` jump between them, `<Space>ft` searches them and `<Space>xt` lists them.
